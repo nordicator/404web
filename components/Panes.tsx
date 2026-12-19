@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "./Icons";
 import { blip, useNow } from "@/lib/stores";
-import { DATES, EVENT, FAQ, HOME_TILES, PRIZES, SCHEDULE, SPONSORS } from "@/lib/content";
+import { DATES, EVENT, FAQ, PRIZES, SCHEDULE, SECTIONS, SPONSORS } from "@/lib/content";
 
 /* Each ticking widget subscribes to the clock on its own, so only it re-renders. */
 export function Clock() {
@@ -21,6 +21,26 @@ export function GroupHeader({ children }: { children: React.ReactNode }) {
     <h3 className="group-header">
       <span>{children}</span>
     </h3>
+  );
+}
+
+function Dates() {
+  return (
+    <ul className="dates">
+      {DATES.map((d) => (
+        <li key={d.name}>
+          {d.icon === "logo" ? (
+            <Image src="/brand/logo.png" alt="" width={816} height={616} />
+          ) : (
+            <Icon name={d.icon} size={40} />
+          )}
+          <div>
+            <b>{d.name}</b> <small>{d.kind}</small>
+            <span>{d.when}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -45,31 +65,17 @@ export function HomePane({
         </h1>
         <p className="lead">{EVENT.tagline}</p>
         <p>
-          Welcome to {EVENT.name}! A weekend hackathon for builders, dreamers, designers, and anyone who has
-          ever hit a dead link and thought <i>&ldquo;I could make something better.&rdquo;</i> Bring a laptop and
-          an idea (or don&rsquo;t, we&rsquo;ll help) and build the thing that doesn&rsquo;t exist yet.
+          Blah blah blah. Blah blah blah blah. Blah blah blah blah blah. Blah blah Blah
+          More info more more information text text lol lol lol 
+          More info more more text text lol lol lol blah blah blah.
         </p>
         <p>
-          Remember when the internet felt like a clean glossy aquarium full of possibility? Bubbles, blue skies,
-          shiny buttons? We&rsquo;re bringing that energy back. Pop a bubble, poke around, and stay a while.
+        More info more more information text text lol lol lol 
+        More info more more text text lol lol lol blah blah blah.
         </p>
 
         <GroupHeader>Dates</GroupHeader>
-        <ul className="dates">
-          {DATES.map((d) => (
-            <li key={d.name}>
-              {d.icon === "logo" ? (
-                <Image src="/brand/logo.png" alt="" width={816} height={616} />
-              ) : (
-                <Icon name={d.icon} size={40} />
-              )}
-              <div>
-                <b>{d.name}</b> <small>{d.kind}</small>
-                <span>{d.when}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <Dates />
 
         <div className="actions">
           <button className="vbtn vbtn-default" onClick={() => go("register")}>
@@ -79,7 +85,7 @@ export function HomePane({
             View sponsors
           </button>
           <div className="toolbar">
-            <button className="tbtn" onClick={() => go("discord")} title="Community">
+            <button className="tbtn" onClick={() => go("community")} title="Community">
               <Icon name="globe" size={22} />
             </button>
             <button className="tbtn" onClick={cycleTheme} title="Change theme">
@@ -100,8 +106,8 @@ export function HomePane({
       <div className="home-right">
         <GroupHeader>Explore</GroupHeader>
         <div className="icon-view">
-          {HOME_TILES.map((t) => (
-            <button key={t.label} className="item" onClick={() => go(t.action)}>
+          {SECTIONS.map((t) => (
+            <button key={t.id} className="item" onClick={() => go(t.id)}>
               <Icon name={t.icon} size={72} />
               <b>{t.label}</b>
               <small>{t.sub}</small>
@@ -109,6 +115,34 @@ export function HomePane({
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ---------- Register ---------- */
+export function RegisterPane({ go }: { go: (a: string) => void }) {
+  return (
+    <div className="pane-inner prose">
+      <p className="lead">Free to join, and beginners are welcome.</p>
+      <p>Come with a team of up to 4, or come solo and we&rsquo;ll help you find one.</p>
+      <GroupHeader>Dates</GroupHeader>
+      <Dates />
+      <button className="vbtn vbtn-default" onClick={() => go("signup")}>
+        Sign up
+      </button>
+    </div>
+  );
+}
+
+/* ---------- Community ---------- */
+export function CommunityPane({ go }: { go: (a: string) => void }) {
+  return (
+    <div className="pane-inner prose">
+      <p className="lead">Come say hi before the event.</p>
+      <p>Our Discord is the place to meet other hackers, find teammates, ask questions and hear news first.</p>
+      <button className="vbtn vbtn-default" onClick={() => go("discord")}>
+        Join the Discord
+      </button>
     </div>
   );
 }

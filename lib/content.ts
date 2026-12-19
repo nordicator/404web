@@ -3,34 +3,26 @@ import type { IconName } from "@/components/Icons";
 /* ✏️ Edit everything event-specific here. */
 export const EVENT = {
   name: "Hack404",
-  tagline: "Error 404: boring project not found.",
+  tagline: "super cool information.",
   registerUrl: "", // leave empty to show a "coming soon" bubble
   discordUrl: "",
   sponsorEmail: "", // where "Become a sponsor" sends people; empty shows a "coming soon" bubble
 };
 
-/* Shown on the home tab. `icon: "logo"` uses the Hack404 logo. */
+/* Shown on the home and Register windows. `icon: "logo"` uses the Hack404 logo. */
 export const DATES: { name: string; kind: string; when: string; icon: IconName | "logo" }[] = [
   { name: "Hack4ALL", kind: "Virtual Hackathon", when: "Friday, March 5 to Sunday, March 7, 2027", icon: "globe" },
   { name: "Hack404", kind: "Main Event", when: "Friday, July 2 to Sunday, July 4, 2027", icon: "logo" },
 ];
 
-export type Tab = { id: string; label: string; icon: IconName };
-export const TABS: Tab[] = [
-  { id: "home", label: "Home", icon: "home" },
-  { id: "sponsors", label: "Sponsors", icon: "star" },
-  { id: "schedule", label: "Schedule", icon: "calendar" },
-  { id: "prizes", label: "Prizes", icon: "trophy" },
-  { id: "faq", label: "FAQ", icon: "question" },
-];
-
-export const HOME_TILES: { label: string; sub: string; icon: IconName; action: string }[] = [
-  { label: "Register", sub: "Free! Grab a spot", icon: "buddy", action: "register" },
-  { label: "Sponsors", sub: "Who makes it happen", icon: "star", action: "sponsors" },
-  { label: "Prizes", sub: "Shiny loot", icon: "trophy", action: "prizes" },
-  { label: "Schedule", sub: "The full weekend", icon: "calendar", action: "schedule" },
-  { label: "FAQ", sub: "Got questions?", icon: "question", action: "faq" },
-  { label: "Community", sub: "Come say hi", icon: "chat", action: "discord" },
+/* Each section is an icon on the home window that opens its own window (contents in components/Panes.tsx). */
+export const SECTIONS: { id: string; label: string; sub: string; icon: IconName }[] = [
+  { id: "register", label: "Register", sub: "Free! Grab a spot", icon: "buddy" },
+  { id: "sponsors", label: "Sponsors", sub: "Who makes it happen", icon: "star" },
+  { id: "prizes", label: "Prizes", sub: "Shiny loot", icon: "trophy" },
+  { id: "schedule", label: "Schedule", sub: "The full weekend", icon: "calendar" },
+  { id: "faq", label: "FAQ", sub: "Got questions?", icon: "question" },
+  { id: "community", label: "Community", sub: "Come say hi", icon: "chat" },
 ];
 
 /* Put logos in public/sponsors/ and add a line to the right tier, for example:
